@@ -1,0 +1,24 @@
+services:
+  incident-agent:
+    build: .
+    environment:
+      APP_ENV: production
+      AGENT_MODE: ${AGENT_MODE:-demo}
+      APP_API_KEY: ${APP_API_KEY:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL_ID: ${LLM_MODEL_ID:-gpt-4o-mini}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      TOOL_BACKEND: ${TOOL_BACKEND:-fixture}
+      ENTERPRISE_BASE_URL: ${ENTERPRISE_BASE_URL:-}
+      ENTERPRISE_API_TOKEN: ${ENTERPRISE_API_TOKEN:-}
+      ENTERPRISE_TIMEOUT: ${ENTERPRISE_TIMEOUT:-5}
+      ENTERPRISE_MAX_RETRIES: ${ENTERPRISE_MAX_RETRIES:-2}
+      DATABASE_PATH: /app/data/incident_agent.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - incident_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  incident_data:

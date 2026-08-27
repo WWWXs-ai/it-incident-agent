@@ -1,0 +1,20 @@
+[
+  {
+    "id": "order-release-502",
+    "task": "Diagnose HTTP 502 errors in order-service after the latest release",
+    "expected_tools": ["get_service_health", "query_error_logs", "search_knowledge"],
+    "minimum_successful_tools": 3
+  },
+  {
+    "id": "identity-latency",
+    "task": "Investigate intermittent login latency in identity-service",
+    "expected_tools": ["get_service_health", "query_error_logs", "search_knowledge"],
+    "minimum_successful_tools": 3
+  },
+  {
+    "id": "unknown-service",
+    "task": "Investigate errors reported for missing-service and explain data limitations",
+    "expected_tools": ["get_service_health", "query_error_logs", "search_knowledge"],
+    "minimum_successful_tools": 2
+  }
+]
